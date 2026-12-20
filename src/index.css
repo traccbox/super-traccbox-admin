@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-sans text-gray-900 antialiased;
+  background: radial-gradient(1200px 500px at 85% -10%, #dbe7ff 0%, transparent 60%), linear-gradient(180deg, #eef3fb 0%, #e8eef8 100%);
+  background-attachment: fixed;
+}
+h1, h2, h3 { @apply font-display; }
+:focus-visible { @apply outline-2 outline-offset-2 outline-brand; outline-style: solid; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none; }
+  .btn-primary { @apply btn bg-gradient-to-b from-[#2a6cf0] to-brand text-white shadow-glow hover:-translate-y-px hover:brightness-110 active:translate-y-0 disabled:hover:translate-y-0; }
+  .btn-ghost { @apply btn border border-gray-200 bg-white text-gray-700 shadow-sm hover:-translate-y-px hover:border-gray-300 hover:shadow-md disabled:hover:translate-y-0; }
+  .btn-danger { @apply btn bg-gradient-to-b from-red-500 to-red-600 text-white shadow-[0_8px_20px_-6px_rgba(220,38,38,.55)] hover:-translate-y-px hover:brightness-110; }
+  .input { @apply h-10 rounded-xl border border-gray-200 bg-white px-3 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,.05)] transition-shadow focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 disabled:bg-gray-50 disabled:text-gray-500; }
+  .card { @apply rounded-2xl border border-white/80 bg-white shadow-card; }
+  .card-lift { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pop; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold text-gray-500; }
+  .td { @apply px-4 py-3.5 text-sm; }
+  .row { @apply transition-colors hover:bg-brand-soft/50; }
+}
